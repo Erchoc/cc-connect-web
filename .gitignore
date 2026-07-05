@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.tanstack/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.tsbuildinfo
+.DS_Store
+coverage/
+task_plan.md
+findings.md
+progress.md

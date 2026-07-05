@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@font-face {
+	font-family: "Kami CJK Serif";
+	src: local("TsangerJinKai02"), local("TsangerJinKai02-W04"), local("LXGW WenKai Screen"),
+		local("LXGW WenKai");
+	font-display: swap;
+}
+
+/* ── Design tokens (明暗双主题) ─────────────────────────── */
+:root {
+	--bg: #fbfaf6;
+	--bg-soft: #f1eee8;
+	--bg-card: #fffdfa;
+	--fg: #202637;
+	--fg-soft: #566070;
+	--fg-dim: #9b9489;
+	--accent: #ff6b4a;
+	--accent-soft: #ff8a66;
+	--green: #34a16f;
+	--orange: #d86b45;
+	--red: oklch(0.58 0.17 28);
+	--purple: oklch(0.52 0.12 285);
+	--yellow: #c49a2f;
+	--blue: #3777ff;
+	--border: #ebe4d8;
+	--ring: var(--accent);
+	--radius: 0.5rem;
+	--font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+		"Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+	--font-serif: "Kami CJK Serif", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong",
+		Georgia, serif;
+	--font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	--bg: oklch(0.145 0.01 255);
+	--bg-soft: oklch(0.19 0.012 255);
+	--bg-card: oklch(0.225 0.014 255);
+	--fg: oklch(0.94 0.006 255);
+	--fg-soft: oklch(0.74 0.012 255);
+	--fg-dim: oklch(0.56 0.014 255);
+	--accent: oklch(0.74 0.13 205);
+	--accent-soft: oklch(0.58 0.12 205);
+	--green: oklch(0.72 0.14 155);
+	--orange: oklch(0.78 0.15 72);
+	--red: oklch(0.68 0.18 28);
+	--purple: oklch(0.7 0.14 285);
+	--yellow: oklch(0.84 0.14 94);
+	--blue: oklch(0.72 0.13 250);
+	--border: oklch(0.3 0.014 255);
+	--ring: var(--accent);
+	--radius: 0.5rem;
+	color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+	--bg: #fbfaf6;
+	--bg-soft: #f1eee8;
+	--bg-card: #fffdfa;
+	--fg: #202637;
+	--fg-soft: #566070;
+	--fg-dim: #9b9489;
+	--accent: #ff6b4a;
+	--accent-soft: #ff8a66;
+	--green: #34a16f;
+	--orange: #d86b45;
+	--red: oklch(0.58 0.17 28);
+	--purple: oklch(0.52 0.12 285);
+	--yellow: #c49a2f;
+	--blue: #3777ff;
+	--border: #ebe4d8;
+	--ring: var(--accent);
+	color-scheme: light;
+}
+
+@theme inline {
+	--color-bg: var(--bg);
+	--color-bg-soft: var(--bg-soft);
+	--color-bg-card: var(--bg-card);
+	--color-fg: var(--fg);
+	--color-fg-soft: var(--fg-soft);
+	--color-fg-dim: var(--fg-dim);
+	--color-accent: var(--accent);
+	--color-accent-soft: var(--accent-soft);
+	--color-green: var(--green);
+	--color-orange: var(--orange);
+	--color-red: var(--red);
+	--color-purple: var(--purple);
+	--color-yellow: var(--yellow);
+	--color-blue: var(--blue);
+	--color-border: var(--border);
+	--color-ring: var(--ring);
+	--radius: var(--radius);
+}
+
+/* ── Base layer ───────────────────────────────────────── */
+* {
+	box-sizing: border-box;
+}
+html,
+body,
+#root {
+	height: 100%;
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font-sans);
+	font-feature-settings: "kern", "pnum";
+	-webkit-font-smoothing: antialiased;
+	line-height: 1.5;
+	font-size: 14px;
+}
+button {
+	cursor: pointer;
+	font-family: inherit;
+}
+button:disabled {
+	cursor: not-allowed;
+}
+
+::selection {
+	background: var(--accent);
+	color: var(--bg);
+}
+
+/* 滚动条（在 macOS 上很细） */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--border);
+	border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--fg-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
